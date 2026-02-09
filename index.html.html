@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You 🤍</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #0b0f2b, #000);
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+    }
+
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 2;
+      max-width: 320px;
+    }
+
+    .message h1 {
+      font-weight: 500;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .message p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .stars span {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .stars span:hover {
+      box-shadow: 0 0 10px 3px rgba(255,255,255,0.9);
+      transform: scale(1.4);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      color: pink;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px);
+      }
+    }
+
+    .music {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="message">
+    <h1>Hiii 🤍</h1>
+    <p>
+      I see you.<br>
+      Even with 3344.8 between us,<br>
+      I still want to choose you every day.
+    </p>
+    <p style="margin-top:10px;">No matter the distance ✨</p>
+  </div>
+
+  <div class="stars"></div>
+
+  <div class="music">
+    <!-- Replace link with your favorite Wave to Earth song -->
+    <iframe style="border-radius:12px"
+      src="https://open.spotify.com/track/4jW4IURFIhRDqUwpMgjOAf?si=15c9404a217c4860"
+      width="300"
+      height="80"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+  </div>
+
+  <script>
+    const starsContainer = document.querySelector('.stars');
+
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('span');
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.animationDelay = Math.random() * 5 + 's';
+      starsContainer.appendChild(star);
+    }
+
+    document.addEventListener('click', (e) => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '💗';
+      heart.style.left = e.clientX + 'px';
+      heart.style.top = e.clientY + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4000);
+    });
+  </script>
+
+</body>
+</html>
